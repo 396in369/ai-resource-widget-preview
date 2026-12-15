@@ -1,6 +1,6 @@
 {
- "measured_at_jst": "2026-12-16 03:30（AGY再取得、他は前回実測）",
- "note": "静的スナップショット。collect.pyで再取得して差し替え可能。未取得は推測で埋めていない。",
+ "measured_at_jst": "2026-12-16 03:38（AGY再取得、他は前回実測）",
+ "note": "1時間ごとに自動更新（AGY分を実測再取得）。Codex/Museは前回実測値、未取得は推測で埋めていない。",
  "services": [
   {
    "name": "Codex / GPT-6.3 Astra",
@@ -27,7 +27,7 @@
     {
      "label": "5時間枠",
      "remaining_pct": 100,
-     "reset_jst": "12/16 08:30"
+     "reset_jst": "12/16 08:38"
     },
     {
      "label": "週間枠",
