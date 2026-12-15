@@ -1,0 +1,93 @@
+{
+ "measured_at_jst": "2026-12-16 03:30（AGY再取得、他は前回実測）",
+ "note": "静的スナップショット。collect.pyで再取得して差し替え可能。未取得は推測で埋めていない。",
+ "services": [
+  {
+   "name": "Codex / GPT-6.3 Astra",
+   "source": "Codexセッション rate_limits（2026-12-16 03:20実測、親報告）",
+   "windows": [
+    {
+     "label": "5時間枠",
+     "remaining_pct": 100,
+     "reset_jst": "12/16 08:23",
+     "used_pct": 0
+    },
+    {
+     "label": "週間枠",
+     "remaining_pct": 76,
+     "reset_jst": "12/19 13:45",
+     "used_pct": 24
+    }
+   ]
+  },
+  {
+   "name": "AGY Gemini系",
+   "source": "agy usage 実測",
+   "windows": [
+    {
+     "label": "5時間枠",
+     "remaining_pct": 100,
+     "reset_jst": "12/16 08:30"
+    },
+    {
+     "label": "週間枠",
+     "remaining_pct": 90,
+     "reset_jst": "12/21 22:19"
+    }
+   ]
+  },
+  {
+   "name": "AGY Claude/GPT系",
+   "source": "agy usage 実測（共有枠）",
+   "windows": [
+    {
+     "label": "5時間枠",
+     "remaining_pct": 73,
+     "reset_jst": "12/16 07:50"
+    },
+    {
+     "label": "週間枠",
+     "remaining_pct": 32,
+     "reset_jst": "12/21 05:28"
+    }
+   ]
+  },
+  {
+   "name": "Muse (NOAH)",
+   "source": "Muse利用状況（2026-12-16 03:30実測）",
+   "windows": [
+    {
+     "extra": "追加トークン残988M（1%使用）で稼働中",
+     "label": "週間枠",
+     "remaining_pct": 0,
+     "reset_jst": "12/17 12:58",
+     "used_pct": 100
+    }
+   ]
+  },
+  {
+   "name": "ChatGPT / DOT",
+   "source": "正規取得手段未確認",
+   "windows": [
+    {
+     "extra": "未取得",
+     "label": "週間枠",
+     "remaining_pct": null,
+     "reset_jst": null
+    }
+   ]
+  },
+  {
+   "name": "Claude（単体）",
+   "source": "AGY共有枠に含まれる。単体残量の正規取得手段未確認",
+   "windows": [
+    {
+     "extra": "未取得（AGY Claude/GPT系を参照）",
+     "label": "週間枠",
+     "remaining_pct": null,
+     "reset_jst": null
+    }
+   ]
+  }
+ ]
+}

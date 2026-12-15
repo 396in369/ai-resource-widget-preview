@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI RESOURCE WIDGET</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans",sans-serif;background:#0b1020;color:#eef2ff;padding:16px}
+h1{font-size:18px;margin:0 0 2px;letter-spacing:.08em}.sub{color:#9fb0d8;font-size:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;max-width:980px}
+.card{background:#151d38;border:1px solid #26335e;border-radius:16px;padding:14px}
+.name{font-weight:700;font-size:15px}.src{color:#8ea2cf;font-size:11px;margin:2px 0 10px}
+.win{margin:10px 0}.row{display:flex;justify-content:space-between;font-size:12px;color:#c7d3f5}
+.pct{font-size:20px;font-weight:800;color:#fff}.bar{height:10px;background:#232f57;border-radius:6px;overflow:hidden;margin:4px 0}
+.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#37d99a,#57b6ff)}
+.low{background:linear-gradient(90deg,#ff9f43,#ff5f6d)}.mid{background:linear-gradient(90deg,#ffd166,#ff9f43)}
+.na{color:#8ea2cf;font-size:14px;font-weight:700}.extra{font-size:11px;color:#ffd166;margin-top:2px}
+button{background:#26335e;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:13px}
+</style></head><body>
+<h1>AI RESOURCE WIDGET</h1><div class="sub" id="meta">読み込み中…</div>
+<div class="grid" id="grid"></div>
+<p><button onclick="load()">手動更新（data.json再取得）</button></p>
+<div class="sub">残量は実測値のみ。取得できないものは「未取得」と表示し、0%扱いしない。静的スナップショットのため、collect.pyで再取得してdata.jsonを差し替えると更新される。</div>
+<script>
+async function load(){
+ const d=await (await fetch('data.json?t='+Date.now())).json();
+ document.getElementById('meta').textContent='取得時刻 '+d.measured_at_jst+' JST｜'+d.note;
+ document.getElementById('grid').innerHTML=d.services.map(s=>`<div class="card"><div class="name">${s.name}</div><div class="src">${s.source}</div>`+
+  s.windows.map(w=> w.remaining_pct==null
+   ? `<div class="win"><div class="row"><span>${w.label}</span><span class="na">未取得</span></div>${w.extra?`<div class="extra">${w.extra}</div>`:''}</div>`
+   : `<div class="win"><div class="row"><span>${w.label}</span><span class="pct">残${w.remaining_pct}%</span></div>
+      <div class="bar"><div class="fill ${w.remaining_pct<35?'low':w.remaining_pct<65?'mid':''}" style="width:${w.remaining_pct}%"></div></div>
+      <div class="row"><span>${w.used_pct!=null?'使用'+w.used_pct+'%':''}</span><span>リセット ${w.reset_jst||'—'}</span></div>
+      ${w.extra?`<div class="extra">${w.extra}</div>`:''}</div>`).join('')+'</div>').join('');
+}
+load();
+</script></body></html>
