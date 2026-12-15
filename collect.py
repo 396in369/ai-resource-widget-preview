@@ -36,6 +36,7 @@ def main():
     data["services"] = [fresh.get(s["name"], s) for s in data["services"]]
     now = datetime.datetime.now(JST)
     data["measured_at_jst"] = now.strftime("%Y-%m-%d %H:%M") + "（AGY再取得、他は前回実測）"
+    data["note"] = "1時間ごとに自動更新（AGY分を実測再取得）。Codex/Museは前回実測値、未取得は推測で埋めていない。"
     (HERE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print("updated", data["measured_at_jst"])
 
