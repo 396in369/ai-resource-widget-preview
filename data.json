@@ -1,5 +1,5 @@
 {
- "measured_at_jst": "2027-01-02 19:13（AGY再取得、他は前回実測）",
+ "measured_at_jst": "2027-01-02 20:13（AGY再取得、他は前回実測）",
  "note": "1時間ごとに自動更新（AGY分を実測再取得）。Codex/Museは前回実測値、未取得は推測で埋めていない。",
  "services": [
   {
@@ -26,12 +26,12 @@
    "windows": [
     {
      "label": "5時間枠",
-     "remaining_pct": 94,
+     "remaining_pct": 84,
      "reset_jst": "01/02 21:44"
     },
     {
      "label": "週間枠",
-     "remaining_pct": 98,
+     "remaining_pct": 94,
      "reset_jst": "01/04 22:19"
     }
    ]
